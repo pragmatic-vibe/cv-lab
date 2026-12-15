@@ -2,7 +2,7 @@
 
 A local-first, privacy-focused CV / résumé builder with a live A4 preview, four professional templates, and PDF, Markdown and JSON export. Everything stays in your browser: no account, no backend, no analytics.
 
-Live site: **https://cv-lab.pages.dev** — deployed automatically from `main` to Cloudflare Pages. Add the `CLOUDFLARE_API_TOKEN` secret (see [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages)) to enable the first deploy.
+Live site: **https://cv-lab-1p4.pages.dev** — deployed automatically from `main` to Cloudflare Pages.
 
 ## Features
 
@@ -87,7 +87,9 @@ Pull requests get the build/typecheck/lint check without deploying.
 
    Until `CLOUDFLARE_API_TOKEN` is present, the deploy job skips with a warning while the build job still passes.
 
-After the first successful run the site is available at **https://cv-lab.pages.dev**. To use a custom domain, add it under the Pages project's **Custom domains** tab in the Cloudflare dashboard.
+After the first successful run the site is available at **https://cv-lab-1p4.pages.dev** (Pages appends an account-specific suffix to the project name, because `*.pages.dev` subdomains are shared across all Cloudflare accounts). Each deployment also gets its own immutable preview URL, such as `https://726041db.cv-lab-1p4.pages.dev`. To use a custom domain, add it under the Pages project's **Custom domains** tab in the Cloudflare dashboard.
+
+> New `*.pages.dev` subdomains can take a few minutes to provision their TLS certificate. If the browser shows `uses an unsupported protocol` right after the very first deploy, wait a couple of minutes and reload.
 
 ### Manual deployment
 
