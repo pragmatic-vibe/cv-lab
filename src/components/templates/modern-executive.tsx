@@ -173,26 +173,26 @@ export function ModernExecutiveTemplate({ data, theme }: TemplateProps) {
       {visible.skills && skillGroups.length > 0 ? (
         <CVBlock className="mb-[1.15em]">
           <SectionTitle>Skills</SectionTitle>
-          <div className="space-y-[0.42em] text-[0.85em]">
+          <div className="space-y-[0.65em]">
             {skillGroups.map((group) => (
-              <div key={group.id} className="flex gap-[0.7em]">
-                <span className="w-[7.4em] shrink-0 pt-[0.05em] font-semibold text-[#27272a]">
+              <div key={group.id} className="cv-block">
+                <h3 className="mb-[0.25em] text-[0.88em] font-semibold leading-snug text-[#27272a]">
                   {group.category || "Skills"}
-                </span>
-                <span className="flex flex-wrap items-center gap-x-[0.7em] gap-y-[0.15em] text-[#52525b]">
+                </h3>
+                <div className="flex flex-wrap gap-[0.3em]">
                   {group.skills.map((skill) => (
                     <span
                       key={skill.id}
-                      className="inline-flex items-center gap-[0.35em]"
+                      className="inline-flex items-center gap-[0.4em] rounded-[2px] border border-[#e4e4e7] bg-[#fafafa] px-[0.5em] py-[0.12em] text-[0.82em] text-[#3f3f46]"
                     >
-                      {skill.name}
+                      <span>{skill.name}</span>
                       <LevelDots
                         level={skill.level}
-                        className="cv-accent-text"
+                        className="cv-accent-text shrink-0"
                       />
                     </span>
                   ))}
-                </span>
+                </div>
               </div>
             ))}
           </div>

@@ -113,10 +113,12 @@ export function toMarkdown(data: CVData): string {
       .map(
         (group) =>
           `- **${group.category.trim() || "Skills"}:** ${group.skills
-            .map(
-              (skill) =>
-                `${skill.name.trim()} (${skillLevelLabel(skill.level)})`,
-            )
+            .map((skill) => {
+              const level = skillLevelLabel(skill.level);
+              return level
+                ? `${skill.name.trim()} (${level})`
+                : skill.name.trim();
+            })
             .join(", ")}`,
       )
       .join("\n");

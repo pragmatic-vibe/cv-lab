@@ -209,22 +209,32 @@ export function TechMinimalistTemplate({ data, theme }: TemplateProps) {
       {visible.skills && skillGroups.length > 0 ? (
         <CVBlock className="mb-[1.1em]">
           <SectionTitle index={4}>Stack</SectionTitle>
-          <div className="space-y-[0.45em]">
+          <div className="space-y-[0.5em]">
             {skillGroups.map((group) => (
-              <div key={group.id} className="flex flex-wrap items-center gap-[0.4em]">
-                <span className="cv-mono-font w-[6.6em] shrink-0 text-[0.62em] uppercase tracking-[0.1em] text-[#a1a1aa]">
+              <div key={group.id} className="cv-block">
+                <div className="cv-mono-font mb-[0.18em] text-[0.62em] uppercase tracking-[0.1em] text-[#a1a1aa]">
                   {group.category || "skills"}
-                </span>
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill.id}
-                    title={`${skill.name} · ${skillLevelLabel(skill.level)}`}
-                    className="cv-mono-font inline-flex items-center gap-[0.35em] rounded-[2px] border border-[#e4e4e7] bg-white px-[0.4em] py-[0.08em] text-[0.66em] text-[#3f3f46]"
-                  >
-                    {skill.name}
-                    <LevelDots level={skill.level} className="cv-accent-text" />
-                  </span>
-                ))}
+                </div>
+                <div className="flex flex-wrap gap-[0.3em]">
+                  {group.skills.map((skill) => {
+                    const levelLabel = skillLevelLabel(skill.level);
+                    return (
+                      <span
+                        key={skill.id}
+                        title={
+                          levelLabel ? `${skill.name} · ${levelLabel}` : skill.name
+                        }
+                        className="cv-mono-font inline-flex items-center gap-[0.35em] rounded-[2px] border border-[#e4e4e7] bg-white px-[0.45em] py-[0.1em] text-[0.66em] text-[#3f3f46]"
+                      >
+                        <span>{skill.name}</span>
+                        <LevelDots
+                          level={skill.level}
+                          className="cv-accent-text shrink-0"
+                        />
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             ))}
           </div>

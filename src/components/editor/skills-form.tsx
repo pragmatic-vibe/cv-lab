@@ -80,45 +80,51 @@ export function SkillsForm() {
           </Field>
 
           <div className="space-y-1.5">
-            {group.skills.map((skill) => (
-              <div
-                key={skill.id}
-                className="flex flex-wrap items-center gap-1.5 rounded-md bg-muted/25 p-1.5"
-              >
-                <Input
-                  value={skill.name}
-                  onChange={(event) =>
-                    updateSkill(group.id, skill.id, {
-                      name: event.target.value,
-                    })
-                  }
-                  placeholder="TypeScript"
-                  className="h-7 min-w-[90px] flex-1 border-none bg-background text-xs shadow-none"
-                />
-                <LevelPicker
-                  value={skill.level}
-                  onChange={(level) =>
-                    updateSkill(group.id, skill.id, { level })
-                  }
-                />
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  className="h-6 w-6 text-muted-foreground hover:text-destructive"
-                  onClick={() =>
-                    updateGroup(group.id, {
-                      skills: group.skills.filter(
-                        (item) => item.id !== skill.id,
-                      ),
-                    })
-                  }
-                  aria-label="Remove skill"
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-1.5">
+              {group.skills.map((skill) => (
+                <div
+                  key={skill.id}
+                  className="rounded-md border border-border/60 bg-muted/25 p-1.5"
                 >
-                  <X className="h-3 w-3" />
-                </Button>
-              </div>
-            ))}
+                  <div className="flex items-center gap-1">
+                    <Input
+                      value={skill.name}
+                      onChange={(event) =>
+                        updateSkill(group.id, skill.id, {
+                          name: event.target.value,
+                        })
+                      }
+                      placeholder="TypeScript"
+                      className="h-7 min-w-0 flex-1 border-none bg-background px-1.5 text-xs shadow-none"
+                    />
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="ghost"
+                      className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
+                      onClick={() =>
+                        updateGroup(group.id, {
+                          skills: group.skills.filter(
+                            (item) => item.id !== skill.id,
+                          ),
+                        })
+                      }
+                      aria-label="Remove skill"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                  <div className="mt-1.5 pl-0.5">
+                    <LevelPicker
+                      value={skill.level}
+                      onChange={(level) =>
+                        updateSkill(group.id, skill.id, { level })
+                      }
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
 
             <Button
               type="button"
@@ -132,7 +138,6 @@ export function SkillsForm() {
                     {
                       id: createId("sk"),
                       name: "",
-                      level: 3,
                     },
                   ],
                 })

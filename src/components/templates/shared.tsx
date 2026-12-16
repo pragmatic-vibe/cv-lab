@@ -155,19 +155,21 @@ export function LevelDots({
   level,
   className,
 }: {
-  level: number;
+  level?: number;
   className?: string;
 }) {
+  if (typeof level !== "number" || !Number.isFinite(level)) return null;
+
   return (
     <span
-      className={cn("inline-flex items-center gap-[2px]", className)}
+      className={cn("inline-flex items-center gap-[3px]", className)}
       aria-label={`Proficiency ${level} of 5`}
     >
       {[1, 2, 3, 4, 5].map((step) => (
         <span
           key={step}
           className={cn(
-            "h-[3px] w-[3px] rounded-full bg-current",
+            "h-[4px] w-[4px] rounded-full bg-current",
             step > level && "opacity-20",
           )}
         />

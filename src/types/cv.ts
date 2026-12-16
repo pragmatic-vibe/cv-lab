@@ -68,7 +68,7 @@ export const projectItemSchema = z.object({
 export const skillSchema = z.object({
   id,
   name: z.string().max(80),
-  level: z.number().int().min(1).max(5),
+  level: z.number().int().min(1).max(5).optional(),
 });
 
 export const skillGroupSchema = z.object({

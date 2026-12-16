@@ -3,36 +3,40 @@
 import { useMemo } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { skillLevelLabel } from "@/lib/cv-format";
+import { hasSkillLevel, skillLevelLabel } from "@/lib/cv-format";
 import { average } from "@/lib/cv-utils";
 import type { SkillGroup } from "@/types/cv";
 
-const VIEW_WIDTH = 280;
+const VIEW_WIDTH = 360;
 const VIEW_HEIGHT = 250;
-const CENTER_X = 140;
+const CENTER_X = 180;
 const CENTER_Y = 122;
 const RADIUS = 76;
 const LABEL_RADIUS = RADIUS + 20;
 
 type Axis = { id: string; label: string; value: number };
 
-function truncate(value: string, max = 15): string {
+function truncate(value: string, max = 14): string {
   const trimmed = value.trim();
   return trimmed.length > max ? `${trimmed.slice(0, max - 1)}…` : trimmed;
 }
 
 export function SkillsRadar({ groups }: { groups: SkillGroup[] }) {
-  const axes = useMemo<Axis[]>(
-    () =>
-      groups
-        .filter((group) => group.skills.length > 0)
-        .map((group) => ({
-          id: group.id,
-          label: group.category.trim() || "Skills",
-          value: average(group.skills.map((skill) => skill.level)),
-        })),
-    [groups],
-  );
+  const axes = useMemo<Axis[]>(() => {
+    const next: Axis[] = [];
+    for (const group of groups) {
+      const ratedLevels = group.skills
+        .map((skill) => skill.level)
+        .filter(hasSkillLevel);
+      if (ratedLevels.length === 0) continue;
+      next.push({
+        id: group.id,
+        label: group.category.trim() || "Skills",
+        value: average(ratedLevels),
+      });
+    }
+    return next;
+  }, [groups]);
 
   const count = axes.length;
 
@@ -64,6 +68,14 @@ export function SkillsRadar({ groups }: { groups: SkillGroup[] }) {
     .join(" ");
 
   const hasSkills = groups.some((group) => group.skills.length > 0);
+  const hasRatings = groups.some((group) =>
+    group.skills.some((skill) => hasSkillLevel(skill.level)),
+  );
+  const emptyMessage = !hasSkills
+    ? "Add a skill group below to start mapping your competencies."
+    : !hasRatings
+      ? "Add proficiency ratings to skills in at least three categories to draw your competency radar."
+      : "Add rated skills in at least three categories to draw your competency radar.";
 
   return (
     <div>
@@ -163,9 +175,7 @@ export function SkillsRadar({ groups }: { groups: SkillGroup[] }) {
         </svg>
       ) : (
         <div className="rounded-md border border-dashed px-3 py-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-          {hasSkills
-            ? "Add skills in at least three categories to draw your competency radar."
-            : "Add a skill group below to start mapping your competencies."}
+          {emptyMessage}
         </div>
       )}
 
@@ -198,18 +208,23 @@ export function SkillsRadar({ groups }: { groups: SkillGroup[] }) {
                 <span className="mr-1 w-full text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   {group.category || "Skills"}
                 </span>
-                {group.skills.map((skill) => (
-                  <Badge
-                    key={skill.id}
-                    variant="outline"
-                    className="h-5 gap-1 rounded px-1.5 text-[10px] font-normal"
-                  >
-                    {skill.name || "Untitled"}
-                    <span className="text-muted-foreground/70">
-                      · {skillLevelLabel(skill.level)}
-                    </span>
-                  </Badge>
-                ))}
+                {group.skills.map((skill) => {
+                  const levelLabel = skillLevelLabel(skill.level);
+                  return (
+                    <Badge
+                      key={skill.id}
+                      variant="outline"
+                      className="h-5 gap-1 rounded px-1.5 text-[10px] font-normal"
+                    >
+                      {skill.name || "Untitled"}
+                      {levelLabel ? (
+                        <span className="text-muted-foreground/70">
+                          · {levelLabel}
+                        </span>
+                      ) : null}
+                    </Badge>
+                  );
+                })}
               </div>
             ))}
         </div>

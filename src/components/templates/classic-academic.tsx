@@ -202,23 +202,26 @@ export function ClassicAcademicTemplate({ data, theme }: TemplateProps) {
       {visible.skills && skillGroups.length > 0 ? (
         <CVBlock className="mb-[1.15em]">
           <SectionTitle>Skills & Competencies</SectionTitle>
-          <div className="space-y-[0.28em]">
+          <div className="space-y-[0.55em]">
             {skillGroups.map((group) => (
-              <div key={group.id} className="flex gap-[0.8em] text-[0.8em]">
-                <span className="w-[7.6em] shrink-0 font-serif font-semibold uppercase tracking-[0.04em] text-[#3f3f46]">
+              <div key={group.id} className="cv-block">
+                <h3 className="mb-[0.22em] font-serif text-[0.78em] font-semibold uppercase leading-snug tracking-[0.08em] text-[#3f3f46]">
                   {group.category || "Skills"}
-                </span>
-                <span className="flex flex-wrap items-center gap-x-[0.55em] gap-y-[0.1em] text-[#3f3f46]">
+                </h3>
+                <div className="flex flex-wrap gap-[0.3em]">
                   {group.skills.map((skill) => (
                     <span
                       key={skill.id}
-                      className="inline-flex items-center gap-[0.3em]"
+                      className="inline-flex items-center gap-[0.35em] rounded-[2px] border border-[#d4d4d8] bg-white px-[0.5em] py-[0.1em] text-[0.78em] text-[#3f3f46]"
                     >
-                      {skill.name}
-                      <LevelDots level={skill.level} className="cv-accent-text" />
+                      <span>{skill.name}</span>
+                      <LevelDots
+                        level={skill.level}
+                        className="cv-accent-text shrink-0"
+                      />
                     </span>
                   ))}
-                </span>
+                </div>
               </div>
             ))}
           </div>
